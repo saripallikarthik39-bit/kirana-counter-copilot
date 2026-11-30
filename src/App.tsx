@@ -133,8 +133,8 @@ export function App() {
     {
       id: 'voice-orb',
       title: '3D Voice Co-Pilot',
-      subtitle: 'Live multilingual mic for Khata, Saruku & trusted staff voices',
-      stat: 'Live Mic',
+      subtitle: 'Click to speak with Shopkeeper voice for Khata & Saruku',
+      stat: 'Click & Speak',
       icon: Mic,
       gradient: 'from-orange-500/20 via-amber-500/10 to-transparent',
       border: 'border-orange-500/35 hover:border-orange-400',
@@ -187,7 +187,7 @@ export function App() {
     {
       id: 'upi-events',
       title: 'Recent UPI Events',
-      subtitle: 'Simulated local payment verification feed (Person 3)',
+      subtitle: 'Simulated local payment verification feed',
       stat: `${upiEvents.length} Events`,
       icon: ShieldCheck,
       gradient: 'from-emerald-500/20 via-lime-500/10 to-transparent',
@@ -227,12 +227,9 @@ export function App() {
 
   return (
     <div className="theme-pro relative flex min-h-screen text-stone-100">
-      {/* 3D BACKGROUND LAYER */}
       <Background3D />
 
-      {/* FOREGROUND APP SHELL */}
       <div className="relative z-10 flex min-h-screen w-full">
-        {/* Left Navigation Dock (Desktop) */}
         <aside className="hidden w-64 shrink-0 flex-col justify-between border-r border-amber-500/20 bg-zinc-950/80 p-4 backdrop-blur-xl lg:flex">
           <div>
             <button
@@ -303,9 +300,7 @@ export function App() {
           </div>
         </aside>
 
-        {/* Right Workspace */}
         <div className="flex min-w-0 flex-1 flex-col">
-          {/* Top Glass Status Bar */}
           <header className="sticky top-0 z-20 border-b border-amber-500/20 bg-zinc-950/75 px-4 py-3 backdrop-blur-xl">
             <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-3">
@@ -377,7 +372,6 @@ export function App() {
             </div>
           </header>
 
-          {/* Main Content Area */}
           <main className="mx-auto w-full max-w-6xl flex-1 space-y-5 p-4 sm:p-6">
             {bannerMsg && (
               <div className="flex items-center justify-between gap-2 rounded-xl border border-amber-500/35 bg-zinc-900/80 px-3.5 py-2.5 text-xs text-stone-100 backdrop-blur-md">
@@ -404,7 +398,6 @@ export function App() {
                 transition={{ duration: 0.2 }}
                 className="space-y-5"
               >
-                {/* HOME: Pro App Launcher Grid */}
                 {activePage === 'home' && (
                   <>
                     <KpiStrip />
@@ -454,7 +447,6 @@ export function App() {
                   </>
                 )}
 
-                {/* DEDICATED MODULE PAGES */}
                 {activePage === 'voice-orb' && (
                   <VoiceOrb3D
                     audioMode={audioMode}
@@ -491,7 +483,7 @@ export function App() {
                         </h3>
                       </div>
                       <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] text-emerald-300">
-                        Person 3 simulator writes live to db.upi_events
+                        Local payment verification feed
                       </span>
                     </div>
 
