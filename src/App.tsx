@@ -459,6 +459,7 @@ export function App() {
                   <VoiceOrb3D
                     audioMode={audioMode}
                     onCommandSubmit={(msg) => setBannerMsg(msg)}
+                    onNavigatePanel={(panel) => setActivePage(panel)}
                   />
                 )}
 
