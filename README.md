@@ -1,25 +1,12 @@
-# Kirana Store Ambient Counter Co-Pilot
+# Kirana Store Ambient Counter Co-Pilot (Team Astra)
 
-Offline-first voice counter co-pilot for Indian micro-merchants (billing, customer khata, inventory, and simulated UPI checks).
+Offline-first, multilingual voice-powered counter co-pilot for Indian micro-merchants featuring a 3D Carbon-Gold HUD, live voice Customer Khata, automatic Saruku (restock) list, 3D inventory shelf, and simulated UPI verification.
 
-## Quick Start (Person 1 Setup)
+- **Live Demo (HTTPS):** https://kcpd-ten.vercel.app
+
+## Quick Start with Docker (One Command)
+
+No `.env` file or secret API keys are required to start and run the application.
 
 ```bash
-npm install
-npm run dev
-```
-
-Open the local URL printed by Vite (default: `http://localhost:5173`).
-
-## Shared Data Contract (For Person 2 & Person 3)
-
-- **Shared TypeScript interfaces:** `src/types/store.ts` (`Product`, `Customer`, `LineItem`, `KhataTransaction`, `UpiEvent`, `Bill`)
-- **Offline Database (Dexie.js / IndexedDB):** `src/db/database.ts` (`db.products`, `db.customers`, `db.khata_transactions`, `db.upi_events`, `db.bills`)
-- **Seed Data & Reset Helper:** `src/db/seed.ts` (9 SKUs with Hinglish/Telugu aliases, 3 fictional Khata customers, 2 initial simulated UPI events)
-- **Offline Mutation Queue:** `src/db/offlineQueue.ts` (`addKhataEntry` with `client_tx_id` deduplication, `flushOfflineQueue`)
-
-## Team Roles
-
-- **Person 1:** App shell, dark fintech Counter HUD, and offline Dexie.js data layer
-- **Person 2:** Voice engine and AI intent/tool routing (`src/engine/`)
-- **Person 3:** Simulated UPI payment generator and end-to-end integration (`src/p3/`)
+docker compose up --build

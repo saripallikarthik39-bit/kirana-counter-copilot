@@ -1,0 +1,13 @@
+services:
+  kirana-copilot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: kirana-voice-copilot
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - VITE_WISPR_API_KEY=${VITE_WISPR_API_KEY:-}
+      - VITE_GEMINI_API_KEY=${VITE_GEMINI_API_KEY:-}
+    restart: unless-stopped

@@ -3,7 +3,7 @@
 @layer base {
   body {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    background-color: #09090B;
+    background-color: #070709;
     color: #FAFAF9;
     overflow-x: hidden;
   }
@@ -14,41 +14,36 @@
   }
 }
 
-/* Global Obsidian & Smoked-Glass Theme Override (Removes Blue Across All Panels) */
-.theme-obsidian .bg-\[\#0F172A\] {
-  background-color: rgba(12, 12, 15, 0.78) !important;
+/* Force-remove old blue slate colors across all existing panels & turn them into smoked glass */
+.theme-pro [class*="bg-[#0F172A]"] {
+  background-color: rgba(11, 10, 14, 0.72) !important;
   backdrop-filter: blur(10px);
 }
 
-.theme-obsidian .bg-\[\#1E293B\] {
-  background-color: rgba(24, 24, 27, 0.68) !important;
-  backdrop-filter: blur(16px);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.65);
+.theme-pro [class*="bg-[#1E293B]"] {
+  background-color: rgba(24, 21, 28, 0.66) !important;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.75);
 }
 
-.theme-obsidian .border-slate-800,
-.theme-obsidian .border-slate-700,
-.theme-obsidian .border-slate-700\/80 {
-  border-color: rgba(245, 158, 11, 0.16) !important;
+.theme-pro [class*="border-slate-800"],
+.theme-pro [class*="border-slate-700"] {
+  border-color: rgba(245, 158, 11, 0.22) !important;
 }
 
-.theme-obsidian .bg-slate-700 {
-  background-color: #D97706 !important;
+.theme-pro .bg-slate-700 {
+  background-color: #F59E0B !important;
   color: #09090B !important;
 }
 
-/* Custom Sleek Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #09090B;
+  background: #070709;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(245, 158, 11, 0.35);
+  background: rgba(245, 158, 11, 0.4);
   border-radius: 999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(245, 158, 11, 0.65);
 }
