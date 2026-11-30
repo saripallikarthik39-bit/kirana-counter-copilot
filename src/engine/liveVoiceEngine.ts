@@ -397,7 +397,7 @@ export async function executeVoiceCommand(
     entities: `heard: "${text}" | speaker: ${speakerName}`,
     reply:
 
-      'Try saying: "Price of Sugar", "2 kg sugar and 2 maggi", "Add 200 to Sharma ji khata", or "Sugar ayipoyindi".',
+      'key not set, invalid input:please try again',
     speaker: speakerName,
     latencyMs: Math.max(4, Math.round(performance.now() - start)),
   };
